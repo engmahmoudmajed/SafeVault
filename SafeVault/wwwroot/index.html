@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
+    <title>SafeVault - Secure Registration</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        input:invalid {
+            border-color: #e74c3c;
+        }
+        .security-badge {
+            background: #f0f9ff;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #555;
+        }
+        .security-badge strong {
+            color: #667eea;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .error-message {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .validation-hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 SafeVault</h1>
+        <p class="subtitle">Secure Financial Data Management</p>
+
+        <div class="security-badge">
+            <strong>🔐 Security Notice:</strong> This form is protected against SQL injection, XSS attacks, and input validation violations. All data is encrypted in transit and at rest.
+        </div>
+
+        <div class="success-message" id="successMessage"></div>
+
+        <form id="secureForm" action="/api/auth/register" method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    required 
+                    minlength="3"
+                    maxlength="50"
+                    pattern="[a-zA-Z0-9_-]+"
+                    placeholder="Enter username (3-50 chars, alphanumeric)"
+                    autocomplete="username"
+                >
+                <div class="validation-hint">Only letters, numbers, underscores, and hyphens allowed</div>
+                <div class="error-message" id="usernameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required 
+                    maxlength="100"
+                    placeholder="your@email.com"
+                    autocomplete="email"
+                >
+                <div class="error-message" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required 
+                    minlength="12"
+                    maxlength="100"
+                    pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+"
+                    placeholder="Create strong password"
+                    autocomplete="new-password"
+                >
+                <div class="validation-hint">Min 12 chars: uppercase, lowercase, number, special char</div>
+                <div class="error-message" id="passwordError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input 
+                    type="text" 
+                    id="firstName" 
+                    name="firstName" 
+                    required 
+                    maxlength="100"
+                    placeholder="Enter first name"
+                    autocomplete="given-name"
+                >
+                <div class="error-message" id="firstNameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input 
+                    type="text" 
+                    id="lastName" 
+                    name="lastName" 
+                    required 
+                    maxlength="100"
+                    placeholder="Enter last name"
+                    autocomplete="family-name"
+                >
+                <div class="error-message" id="lastNameError"></div>
+            </div>
+
+            <button type="submit" id="submitBtn">Create Secure Account</button>
+        </form>
+    </div>
+
+    <script>
+        // Client-side security validation (defense in depth)
+        document.getElementById('secureForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+                el.textContent = '';
+            });
+
+            const formData = {
+                username: document.getElementById('username').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                password: document.getElementById('password').value,
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim()
+            };
+
+            // Client-side validation
+            let hasError = false;
+
+            // XSS pattern detection (client-side)
+            const xssPattern = /<script|javascript:|on\w+\s*=|<iframe|<object|<embed/i;
+            for (const [key, value] of Object.entries(formData)) {
+                if (xssPattern.test(value)) {
+                    showError(key + 'Error', 'Potentially malicious content detected');
+                    hasError = true;
+                }
+            }
+
+            // SQL injection pattern detection (basic client-side)
+            const sqlPattern = /(--|\/\*|(SELECT|INSERT|UPDATE|DELETE|DROP|UNION))/i;
+            if (sqlPattern.test(formData.username) || sqlPattern.test(formData.email)) {
+                showError('usernameError', 'Invalid characters detected');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('successMessage').textContent = 
+                        '✅ Account created successfully! Redirecting to login...';
+
+                    setTimeout(() => {
+                        window.location.href = '/login.html';
+                    }, 2000);
+                } else {
+                    if (result.errors) {
+                        result.errors.forEach(error => {
+                            // Display first error in general area
+                            showError('usernameError', error);
+                        });
+                    } else if (result.message) {
+                        showError('usernameError', result.message);
+                    }
+                }
+            } catch (error) {
+                showError('usernameError', 'Network error. Please try again.');
+            }
+        });
+
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        // Real-time validation feedback
+        document.getElementById('username').addEventListener('input', function(e) {
+            const value = e.target.value;
+            if (/[^a-zA-Z0-9_-]/.test(value)) {
+                e.target.style.borderColor = '#e74c3c';
+            } else {
+                e.target.style.borderColor = '#e1e1e1';
+            }
+        });
+    </script>
+</body>
+</html>

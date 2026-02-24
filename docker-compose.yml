@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  safevault:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080;https://+:8443
+      - ConnectionStrings__DefaultConnection=Server=db;Database=SafeVaultDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+      - JwtSettings__Secret=${JWT_SECRET:-YourSuperSecretKeyHereMakeItAtLeast32Chars!}
+      - Encryption__SecretKey=${ENCRYPTION_KEY:-AnotherSuperSecretKeyForEncryption32}
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - safevault-network
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=100m
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    restart: unless-stopped
+    networks:
+      - safevault-network
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  sql_data:
+    driver: local
+
+networks:
+  safevault-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

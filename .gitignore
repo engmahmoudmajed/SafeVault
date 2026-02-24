@@ -1,0 +1,145 @@
+### .NET ###
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+msbuild.log
+msbuild.err
+msbuild.wrn
+
+## NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Publish output
+publish/
+*.pubxml
+*.publishsettings
+
+### ASP.NET ###
+## User secrets (never commit)
+**/secrets.json
+**/appsettings.Local.json
+**/appsettings.Production.json
+**/appsettings.Staging.json
+
+### Entity Framework ###
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+### Security — NEVER commit ###
+*.key
+*.pfx
+*.pem
+*.crt
+*.cer
+*.p12
+*.jwt
+*.token
+secrets/
+.certs/
+*secret*
+*credential*
+
+### Visual Studio ###
+.vs/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.cache
+*.ilk
+*.pdb
+*.obj
+*.pch
+*.rsp
+*.pgc
+*.pgd
+*_i.c
+*_p.c
+*_h.h
+*.aps
+*.ncb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+### Rider / JetBrains ###
+.idea/
+*.sln.iml
+
+### VS Code ###
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+### macOS ###
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Icon
+ehthumbs.db
+Thumbs.db
+
+### Windows ###
+Desktop.ini
+$RECYCLE.BIN/
+
+### Logs ###
+logs/
+*.log
+
+### Test Results & Coverage ###
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+TestResults/
+
+### Docker (keep docker-compose but ignore overrides) ###
+docker-compose.override.yml
+.dockerignore
+
+### Temporary / scratch files ###
+*.tmp
+*.temp
+~$*
+*.bak
+*.swp
+*.swo
+fix_tests.csx
+fix_tests.py
+test_output.log
+
+### Local History ###
+.localhistory/
+.history/
+
+### Gemini / AI tooling ###
+.gemini/
